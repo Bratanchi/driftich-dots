@@ -1,0 +1,45 @@
+@import "colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font Bold 22";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 540px;
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @border-col;
+    border-radius: 16px;
+    padding: 18px;
+}
+
+mainbox {
+    children: [ listview ];
+}
+
+listview {
+    columns: 5;
+    lines: 1;
+    spacing: 12px;
+}
+
+element {
+    padding: 18px 8px 18px 0px;
+    border-radius: 12px;
+    background-color: @bg-alt;
+    children: [ element-text ];
+}
+
+element selected.normal {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+element-text {
+    horizontal-align: 0.5;
+    vertical-align: 0.5;
+    text-color: inherit;
+}
+

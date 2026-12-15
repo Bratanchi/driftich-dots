@@ -1,0 +1,115 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
+  "logo": {
+    "type": "kitty-direct",
+    "source": "~/.config/fastfetch/caveman.png",
+    "width": 20,
+    "height": 12,
+    "padding": {
+      "right": 4,
+      "left": 2
+    }
+  },
+  "display": {
+    "color": "blue"
+  },
+  "modules": [
+
+    {
+      "type": "title",
+      "key": "󰢚 ",
+      "keyColor": "blue",
+      "format": "coffee race at dawn",
+      "color": "blue"
+    },
+
+    {
+      "type": "title",
+      "key": " ",
+      "keyColor": "blue",
+      "format": "{1}@{2}",
+      "color": "white"
+    },
+    {
+      "type": "os",
+      "key": "󰣇 ",
+      "keyColor": "blue",
+      "format": "{2}",
+      "color": "white"
+    },
+    {
+      "type": "packages",
+      "key": "󰏗 ",
+      "keyColor": "blue",
+      "color": "white"
+    },
+    {
+      "type": "cpu",
+      "key": " ",
+      "keyColor": "blue",
+      "format": "{1} ({3}) ",
+      "color": "white"
+    },
+    {
+      "type": "memory",
+      "key": "󰍛 ",
+      "keyColor": "blue",
+      "format": "{1} / {2} ({3})",
+      "color": "white"
+    },
+
+
+    {
+      "type": "shell",
+      "key": "󰆍 ",
+      "keyColor": "blue",
+      "format": "{2}",
+      "color": "white"
+    },
+    
+
+
+    {
+      "type": "wm",
+      "key": "󱗃 ",
+      "keyColor": "blue",
+      "format": "{2}",
+      "color": "white"
+    },
+    {
+      "type": "terminal",
+      "key": " ",
+      "keyColor": "blue",
+      "format": "{2}",
+      "color": "white"
+    },
+    {
+      "type": "uptime",
+      "key": "󰅐 ",
+      "keyColor": "blue",
+      "color": "white"
+    },
+    {
+      "type": "disk",
+      "key": "󱦟 ",
+      "keyColor": "blue",
+      "format": "{1} / {2} ({3})",
+      "folders": "/",
+      "color": "white"
+    },
+
+    {
+      "type": "colors",
+      "symbol": "circle",
+      "paddingLeft": 0,
+      "colors": [
+        "blue",
+        "magenta",
+        "cyan",
+        "green",
+        "yellow",
+        "white"
+      ]
+    }
+  ]
+}

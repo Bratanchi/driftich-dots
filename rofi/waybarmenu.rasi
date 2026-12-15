@@ -1,0 +1,61 @@
+@import "colors.rasi"
+
+* {
+    font: "JetBrainsMono Nerd Font Bold 11";
+    background-color: transparent;
+    text-color: @fg;
+}
+
+window {
+    width: 340px;
+    background-color: @bg;
+    border: 2px solid;
+    border-color: @border-col;
+    border-radius: 14px;
+    padding: 14px;
+}
+
+mainbox {
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border-radius: 10px;
+    padding: 8px 12px;
+    spacing: 8px;
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: @primary;
+}
+
+entry {
+    placeholder: "Выбор темы...";
+    placeholder-color: @fg-muted;
+}
+
+listview {
+    lines: 6;
+    columns: 1;
+    dynamic: true;
+    spacing: 6px;
+}
+
+element {
+    padding: 10px 14px;
+    border-radius: 10px;
+    children: [ element-text ];
+}
+
+element selected.normal {
+    background-color: @primary;
+    text-color: @on-primary;
+}
+
+element-text {
+    text-color: inherit;
+}
+

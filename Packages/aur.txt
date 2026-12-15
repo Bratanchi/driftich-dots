@@ -1,0 +1,2 @@
+driftwm-git
+matugen-bin
