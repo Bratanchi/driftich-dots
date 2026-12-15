@@ -39,7 +39,7 @@
 ## 🚀 Установка / Installation
 
 ```bash
-git clone https://github.com<твой_ник>/driftich_dots.git
+git clone https://github.com/bratanchi/driftich_dots.git
 cd driftich_dots
 chmod +x install.sh
 ./install.sh
