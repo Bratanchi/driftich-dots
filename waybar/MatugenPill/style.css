@@ -1,0 +1,97 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+/* Сплошная верхняя полоса */
+window#waybar {
+    background-color: @surface;
+    border-bottom: 2px solid @border;
+    color: @text;
+}
+
+/* Тёмные скруглённые пилюли внутри полосы (как на скриншоте) */
+#custom-launcher,
+#custom-wallpaper,
+#cpu,
+#memory,
+#temperature,
+#clock,
+#pulseaudio,
+#network,
+#tray,
+#custom-power {
+    background-color: @background;
+    border-radius: 99px;
+    padding: 3px 14px;
+    margin: 5px 2px;
+    transition: all 0.2s ease;
+}
+
+/* Акцентная кнопка лаунчера */
+#custom-launcher {
+    background-color: @primary;
+    color: @on_primary;
+    padding: 3px 16px 3px 13px;
+    margin-left: 8px;
+    font-size: 15px;
+}
+
+#custom-wallpaper {
+    color: @secondary;
+}
+
+#cpu {
+    color: @error;
+}
+
+#memory {
+    color: @tertiary;
+}
+
+#temperature {
+    color: @secondary;
+}
+
+/* Центральные часы в формате Monday | 21:38 | 21 December */
+#clock {
+    color: @text;
+    padding: 3px 18px;
+}
+
+#pulseaudio {
+    color: @primary;
+}
+
+#pulseaudio.muted {
+    color: @muted;
+}
+
+#network {
+    color: @secondary;
+}
+
+#network.disconnected {
+    color: @error;
+}
+
+#custom-power {
+    color: @error;
+    margin-right: 8px;
+}
+
+#custom-launcher:hover,
+#custom-wallpaper:hover,
+#clock:hover,
+#pulseaudio:hover,
+#network:hover,
+#custom-power:hover {
+    background-color: @primary;
+    color: @on_primary;
+}

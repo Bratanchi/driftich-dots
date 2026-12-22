@@ -1,0 +1,45 @@
+@import "colors.css";
+
+* {
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    box-shadow: none;
+}
+
+window#waybar {
+    background-color: transparent;
+}
+
+window#waybar.empty .modules-center {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.modules-center {
+    background-color: @background;
+    border: 1px solid @border;
+    border-bottom: none;
+    border-radius: 18px 18px 0 0;
+    padding: 6px 14px 4px 14px;
+}
+
+#taskbar button {
+    background: transparent;
+    padding: 6px 8px;
+    margin: 0 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+#taskbar button.active,
+#taskbar button:focus {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+#taskbar button:hover {
+    background-color: @surface;
+}

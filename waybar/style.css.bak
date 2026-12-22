@@ -1,93 +1,82 @@
+@import "colors.css";
+
 * {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
     border: none;
-    font-family: "SF Pro Display", "JetBrainsMono Nerd Font Propo";
-    font-size: 10px;
-    
+    border-radius: 0;
     min-height: 0;
-    margin: 0;
-    padding: 0;
 }
 
 window#waybar {
-    background: transparent;
-    color: white;
+    background-color: @background;
+    color: @text;
 }
 
-tooltip {
-  background: rgba(4, 4, 4, 0.5);
-  border: 1px solid rgba(100, 114, 125, 0.5);
-}
-tooltip label {
-  color: white;
-}
-
-#workspaces {
-    transition: all 150ms ease-in-out;
+/* Левые минималистичные кнопки */
+#custom-launcher,
+#custom-wallpaper {
+    color: @primary;
+    padding: 0 10px;
 }
 
-#workspaces button {
-    transition: all 150ms ease-in-out;
-    padding: 0px 0px;
-    background:alpha(#121212, 0.4);
-    color: white;
-    border: 1px solid #434343;
-    border-radius: 10px;
-    margin: 0 2px;
+#custom-launcher:hover,
+#custom-wallpaper:hover {
+    background-color: @surface;
 }
 
-#workspaces button.active {
-    border: 1px solid aliceblue;
-    background-color:aliceblue;
-    color:#121212;
-    transition: all 150ms ease-in-out;
-    min-width: 35px;
-    border-radius: 100px;
+/* Центральный блок: дата + яркий прямоугольник времени */
+#clock.date {
+    background-color: transparent;
+    color: @text;
+    padding: 0 12px;
 }
 
-#clock {
-    font-weight: 800;
-    background:alpha(#121212, 0.4);
-    border-radius: 8px;
-    padding: 0px 5px;
+#clock.time {
+    background-color: @primary;
+    color: @on_primary;
+    padding: 0 12px;
 }
 
-#pulseaudio {
-    font-weight: 800;
-    background:alpha(#121212, 0.4);
-    border-radius: 8px;
-    padding: 0px 5px;
+/* Правые плоские модули без капсул */
+#pulseaudio,
+#pulseaudio.microphone,
+#cpu,
+#memory,
+#network,
+#custom-power {
+    background-color: transparent;
+    color: @primary;
+    padding: 0 8px;
+}
+
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted,
+#network.disconnected {
+    color: @muted;
 }
 
 #tray {
-    font-weight: 800;
-    background:alpha(#121212, 0.4);
-    border-radius: 8px;
-    padding: 0px 5px;
-    margin: 0 2px;
+    padding: 0 8px;
 }
 
-#custom-media {
-    margin: 0 2px;
-    padding: 2px 10px;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    color: aliceblue; /* aliceblue */
-    font-weight: bold;
+#custom-cava {
+    color: @primary;
+    padding: 0 12px;
+    letter-spacing: 1px;
 }
 
-#network {
-    font-weight: 800;
-    background:alpha(#121212, 0.4);
-    border-radius: 8px;
-    padding: 0px 5px;
-    margin: 0 2px;
+#custom-power {
+    padding-right: 12px;
 }
 
-#mpris {
-    margin: 0 2px;
-    padding: 2px 10px;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.3);
-    color: aliceblue; /* aliceblue */
-    font-weight: bold;
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#custom-power:hover {
+    background-color: @surface;
 }
+
+

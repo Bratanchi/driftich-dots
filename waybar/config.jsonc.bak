@@ -1,136 +1,104 @@
 {
     "layer": "top",
     "position": "top",
-    "margin-top": 5,
-    "width": 1250,
-    "modules-left": [ "wlr/workspaces", "custom/media", "sway/mode"],
-    "modules-center": [ "clock" ],
-    "modules-right": ["tray", "network", "pulseaudio" ],
-    "sway/window": {
-        "max-length": 50
+    "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "spacing": 0,
+
+    "modules-left": [
+        "custom/launcher",
+        "custom/wallpaper",
+        "custom/cava"
+    ],
+    "modules-center": [
+        "clock#date",
+        "clock#time"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "cpu",
+        "memory",
+        "tray",
+        "network",
+        "custom/power"
+    ],
+
+    "custom/launcher": {
+        "format": "",
+        "on-click": "rofi -show drun -theme ~/.config/rofi/launcher.rasi",
+        "tooltip": false
     },
-    "battery": {
-        "format": "{capacity}% {icon}",
-        "format-icons": ["", "", "", "", ""]
+
+    "custom/wallpaper": {
+        "format": "",
+        "on-click": "~/.config/rofi/scripts/wallpapermenu.sh",
+        "tooltip-format": "Сменить обои"
     },
-    "clock": {
-	  "interval": 1,
-    "format": " {:%I:%M %p}", // AM PM format
-    //"format": " {:%H:%M:%S}",// 24H
-	  "format-alt": " {:%H:%M   %Y, %d %B, %A}",
-	  "tooltip-format": "<tt><small>{calendar}</small></tt>",
-	  "calendar": {
-		"mode": "year",
-		"mode-mon-col": 3,
-		"weeks-pos": "right",
-		"on-scroll": 1,
-		"format": {
-			"months": "<span color='#ffead3'><b>{}</b></span>",
-			"days": "<span color='#ecc6d9'><b>{}</b></span>",
-			"weeks": "<span color='#99ffdd'><b>W{}</b></span>",
-			"weekdays": "<span color='#ffcc66'><b>{}</b></span>",
-			"today": "<span color='#ff6699'><b><u>{}</u></b></span>"
-		}
-  }
+
+    "clock#date": {
+        "format": "{:%a %d, %b %Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
     },
+
+    "clock#time": {
+        "interval": 1,
+        "format": "{:%H:%M:%S}",
+        "tooltip": false
+    },
+
     "pulseaudio": {
-    "format": "{volume}% {icon}",
-    "format-bluetooth": "{volume}% {icon}",
-    "format-muted": "󰝟",
-    "format-icons": {
-        "alsa_output.pci-0000_00_1f.3.analog-stereo": "",
-        "alsa_output.pci-0000_00_1f.3.analog-stereo-muted": "",
-        "headphone": "",
-        "hands-free": "",
-        "headset": "",
-        "phone": "",
-        "phone-muted": "",
-        "portable": "",
-        "car": "",
-        "default": ["", ""]
-    },
-    "scroll-step": 1,
-    "on-click": "pavucontrol",
-    "ignored-sinks": ["Easy Effects Sink"]
-   
+        "format": "{icon} {volume}%",
+        "format-muted": " Muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
     },
 
-     "network": {
-    "interface": "enp2s0",
-    "format": "{ifname}",
-    "format-wifi": "{essid} ({signalStrength}%) ",
-    "format-ethernet": "󰈀",
-    "format-disconnected": "", //An empty format will hide the module.
-    "tooltip-format": "{ifname} via {gwaddr} 󰊗",
-    "tooltip-format-wifi": "{essid} ({signalStrength}%) ",
-    "tooltip-format-ethernet": "{ifname} ",
-    "tooltip-format-disconnected": "Disconnected",
-    "max-length": 50
-  },
-  
- "wlr/workspaces": {
-	"format": "{name}",
-       "persistent-workspaces": {
-             "*": 5
-       }
-  },
-    
-  "custom/omarchy": {
-    "format": "<span font='omarchy'>\ue900</span>",
-    "on-click": "omarchy-menu",
-    "on-click-right": "xdg-terminal-exec",
-    "tooltip-format": "Omarchy Menu\n\nSuper + Alt + Space"
-  },
-  
-  "tray": {
-    "icon-size": 12,
-    "spacing": 10,
-    "icons": {
-        "blueman": "bluetooth",
-        "TelegramDesktop": "$HOME/.local/share/icons/hicolor/16x16/apps/telegram.png"
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": " Muted",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    },
+
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 2,
+        "on-click": "kitty -e btop"
+    },
+
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 5
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    "network": {
+        "format-ethernet": "  ",
+        "format-wifi": "",
+        "format-disconnected": "  ",
+        "tooltip-format": "{ifname}: {ipaddr}"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "~/.config/rofi/scripts/powermenu.sh",
+        "tooltip": false
     }
-  },
-   
-  "custom/media": {
-    "exec": "~/.config/waybar/media.sh",
-    "interval": 1,
-    "return-type": "string",
-    "on-click": "playerctl play-pause",
-    "tooltip": false
-  },
+}
 
-  "mpris": {
-	"interval": 10,
-	"format": "{player_icon} <i>{dynamic}</i>",
-	"format-paused": "{status_icon} <i>{artist} {title}</i>",
-	"on-click-middle": "playerctl play-pause",
-	"on-click": "playerctl previous",
-	"on-click-right": "playerctl next",
-	"scroll-step": 5.0,
-	"on-scroll-up": "$HOME/.config/hypr/scripts/volume.sh --inc",
-	"on-scroll-down": "$HOME/.config/hypr/scripts/volume.sh --dec",
-	"smooth-scrolling-threshold": 1,
-	"tooltip": true,
-	"tooltip-format": "{status_icon} {dynamic}\nLeft Click: previous\nMid Click: Pause\nRight Click: Next",
-	"player-icons": {
-		"chromium": "",
-		"default": "",
-		"firefox": "",
-		"kdeconnect": "",
-		"mopidy": "",
-		"mpv": "󰐹",
-		"spotify": "",
-		"vlc": "󰕼",
-	},
-	"status-icons": {
-		"paused": "󰐎",
-		"playing": "",
-		"stopped": "",
-	},
-	"dynamic-order": ["artist", "title"],
-	"ignored-players": ["firefox", "zen"],
-	"max-length": 50,
-}
- 
-}
+    "custom/cava": {
+        "exec": "~/.config/waybar/cava.sh",
+        "format": "{}",
+        "tooltip": false
+    }
 

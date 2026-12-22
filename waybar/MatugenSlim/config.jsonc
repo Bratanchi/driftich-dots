@@ -1,0 +1,103 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 28,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
+    "spacing": 0,
+
+    "modules-left": [
+        "custom/launcher",
+        "custom/wallpaper",
+        "custom/cava"
+    ],
+    "modules-center": [
+        "clock#date",
+        "clock#time"
+    ],
+    "modules-right": [
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "cpu",
+        "memory",
+        "tray",
+        "network",
+        "custom/power"
+    ],
+
+    "custom/launcher": {
+        "format": "",
+        "on-click": "rofi -show drun -theme ~/.config/rofi/launcher.rasi",
+        "tooltip": false
+    },
+
+    "custom/wallpaper": {
+        "format": "",
+        "on-click": "~/.config/rofi/scripts/wallpapermenu.sh",
+        "tooltip-format": "Сменить обои"
+    },
+
+    "custom/cava": {
+        "exec": "~/.config/waybar/cava.sh",
+        "format": "{}",
+        "tooltip": false
+    },
+
+    "clock#date": {
+        "format": "{:%a %d, %b %Y}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>"
+    },
+
+    "clock#time": {
+        "interval": 1,
+        "format": "{:%H:%M:%S}",
+        "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " Muted",
+        "format-icons": {
+            "default": ["", "", ""]
+        },
+        "on-click": "pavucontrol",
+        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": " {volume}%",
+        "format-source-muted": " Muted",
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
+    },
+
+    "cpu": {
+        "format": " {usage}%",
+        "interval": 2,
+        "on-click": "kitty -e btop"
+    },
+
+    "memory": {
+        "format": " {percentage}%",
+        "interval": 5
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 8
+    },
+
+    "network": {
+        "format-ethernet": "  ",
+        "format-wifi": "",
+        "format-disconnected": "  ",
+        "tooltip-format": "{ifname}: {ipaddr}"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "~/.config/rofi/scripts/powermenu.sh",
+        "tooltip": false
+    }
+}

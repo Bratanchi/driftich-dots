@@ -1,0 +1,82 @@
+@import "colors.css";
+
+* {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background-color: @background;
+    color: @text;
+}
+
+/* Левые минималистичные кнопки */
+#custom-launcher,
+#custom-wallpaper {
+    color: @primary;
+    padding: 0 10px;
+}
+
+#custom-launcher:hover,
+#custom-wallpaper:hover {
+    background-color: @surface;
+}
+
+/* Центральный блок: дата + яркий прямоугольник времени */
+#clock.date {
+    background-color: transparent;
+    color: @text;
+    padding: 0 12px;
+}
+
+#clock.time {
+    background-color: @primary;
+    color: @on_primary;
+    padding: 0 12px;
+}
+
+/* Правые плоские модули без капсул */
+#pulseaudio,
+#pulseaudio.microphone,
+#cpu,
+#memory,
+#network,
+#custom-power {
+    background-color: transparent;
+    color: @primary;
+    padding: 0 8px;
+}
+
+#pulseaudio.muted,
+#pulseaudio.microphone.source-muted,
+#network.disconnected {
+    color: @muted;
+}
+
+#tray {
+    padding: 0 8px;
+}
+
+#custom-cava {
+    color: @primary;
+    padding: 0 12px;
+    letter-spacing: 1px;
+}
+
+#custom-power {
+    padding-right: 12px;
+}
+
+#pulseaudio:hover,
+#cpu:hover,
+#memory:hover,
+#network:hover,
+#custom-power:hover {
+    background-color: @surface;
+}
+
+
