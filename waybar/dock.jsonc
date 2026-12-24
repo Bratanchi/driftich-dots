@@ -1,17 +1,32 @@
 {
     "layer": "top",
     "position": "bottom",
+    "exclusive": false,
     "margin-bottom": 0,
     "height": 48,
 
     "modules-center": [
+        "custom/app-term",
+        "custom/app-files",
         "wlr/taskbar"
     ],
 
+    "custom/app-term": {
+        "format": "",
+        "on-click": "kitty",
+        "tooltip-format": "Kitty"
+    },
+
+    "custom/app-files": {
+        "format": "",
+        "on-click": "nautilus",
+        "tooltip-format": "Файлы"
+    },
+
     "wlr/taskbar": {
         "format": "{icon}",
-        "icon-size": 28,
-        "spacing": 10,
+        "icon-size": 26,
+        "spacing": 8,
         "tooltip-format": "{title}",
         "on-click": "activate",
         "on-click-middle": "close"

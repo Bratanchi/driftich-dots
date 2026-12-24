@@ -1,6 +1,8 @@
 @import "colors.css";
 
 * {
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    font-size: 18px;
     border: none;
     border-radius: 0;
     min-height: 0;
@@ -11,12 +13,6 @@ window#waybar {
     background-color: transparent;
 }
 
-window#waybar.empty .modules-center {
-    background-color: transparent;
-    border: none;
-    padding: 0;
-}
-
 .modules-center {
     background-color: @background;
     border: 1px solid @border;
@@ -25,9 +21,30 @@ window#waybar.empty .modules-center {
     padding: 6px 14px 4px 14px;
 }
 
+#custom-app-term,
+#custom-app-files {
+    color: @primary;
+    background: transparent;
+    padding: 4px 12px 4px 9px;
+    margin: 0 2px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+#custom-app-term:hover,
+#custom-app-files:hover {
+    background-color: @surface;
+}
+
+#taskbar {
+    margin-left: 4px;
+    padding-left: 6px;
+    border-left: 1px solid @border;
+}
+
 #taskbar button {
     background: transparent;
-    padding: 6px 8px;
+    padding: 4px 8px;
     margin: 0 2px;
     border-radius: 12px;
     transition: all 0.2s ease;
