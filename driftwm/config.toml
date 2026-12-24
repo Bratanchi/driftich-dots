@@ -44,7 +44,16 @@ focus_follows_mouse = true
 # window_placement = "auto"
 
 # # Commands run at startup, each through sh -c.
-autostart = ["awww-daemon", "dunst", "waybar", "hypridle", "notify-send \"uzbek\""]
+autostart = [
+    "awww-daemon",
+    "mako",
+    "waybar",
+    "waybar -c ~/.config/waybar/dock.jsonc -s ~/.config/waybar/dock.css",
+    "hypridle",
+    "wl-paste --type text --watch cliphist store",
+    "wl-paste --type image --watch cliphist store"
+]
+
 # #
 # # A systemd session (driftwm-session or a display manager) also starts XDG
 # # autostart entries. To skip one, copy its .desktop file into
