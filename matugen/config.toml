@@ -12,7 +12,7 @@ output_path = '~/.config/gtk-4.0/colors.css'
 [templates.waybar]
 input_path = '~/.config/matugen/templates/waybar-colors.css'
 output_path = '~/.config/waybar/colors.css'
-post_hook = 'sh -c "killall waybar; waybar >/dev/null 2>&1 &"'
+post_hook = 'sh -c "killall waybar; sleep 0.3; waybar >/dev/null 2>&1 & waybar -c ~/.config/waybar/dock.jsonc -s ~/.config/waybar/dock.css >/dev/null 2>&1 &"'
 
 [templates.rofi]
 input_path = '~/.config/matugen/templates/rofi-colors.rasi'
@@ -42,4 +42,13 @@ post_hook = 'sh -c "killall dunst; dunst >/dev/null 2>&1 &"'
 input_path = '~/.config/matugen/templates/mako-colors.conf'
 output_path = '~/.config/mako/config'
 post_hook = 'makoctl reload'
+
+[templates.qutebrowser]
+input_path = '~/.config/matugen/templates/qutebrowser-colors.py'
+output_path = '~/.config/qutebrowser/colors.py'
+post_hook = 'sh -c "pgrep -x qutebrowser >/dev/null && qutebrowser :config-source || true"'
+
+[templates.qutebrowser_startpage]
+input_path = '~/.config/matugen/templates/qutebrowser-startpage.html'
+output_path = '~/.config/qutebrowser/startpage.html'
 
